@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghana Minerals GeoData (ZuriGeo) — satellite monitoring of illegal mining</title>
+<meta name="description" content="A production platform that detects illegal gold mining in Ghana from Sentinel satellite imagery, ties every finding to the mining-licence record, and turns it into an accountable enforcement workflow — with a grounded, guard-railed AI briefing.">
+<meta property="og:title" content="Ghana Minerals GeoData (ZuriGeo)">
+<meta property="og:description" content="Detecting illegal mining from space, and tying it to the regulatory record.">
+<style>
+  :root{
+    --green:#0b3d2e; --teal:#1e8e6a; --navy:#14405c; --ink:#1a2733; --muted:#5b6b78;
+    --line:rgba(20,64,92,.12); --bg:#f5f8f7; --card:#ffffff;
+    --shadow:0 10px 40px rgba(11,61,46,.10); --shadow-sm:0 2px 12px rgba(11,61,46,.07);
+    --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;
+    -webkit-font-smoothing:antialiased;}
+  a{color:var(--teal);text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+
+  /* header */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green);font-size:16px;letter-spacing:-.01em;}
+  .brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--teal));
+    display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+  .nav-links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600;color:var(--navy);}
+  .nav-links a{color:var(--navy);}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;border-radius:10px;
+    padding:9px 16px;cursor:pointer;border:0;transition:transform .12s ease,filter .12s ease;}
+  .btn.primary{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;}
+  .btn.primary:hover{transform:translateY(-1px);filter:brightness(1.06);}
+  .btn.ghost{background:rgba(20,64,92,.06);color:var(--navy);}
+  .btn.ghost:hover{background:rgba(20,64,92,.11);}
+  @media(max-width:680px){.nav-links a.hide-sm{display:none;}}
+
+  /* hero */
+  .hero{padding:64px 0 40px;background:
+      radial-gradient(700px 380px at 12% -5%,rgba(30,142,106,.14),transparent 60%),
+      radial-gradient(600px 400px at 100% 0%,rgba(20,64,92,.10),transparent 60%);}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--teal);background:rgba(30,142,106,.10);padding:5px 12px;border-radius:999px;margin-bottom:18px;}
+  h1{font-size:clamp(30px,5.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;color:var(--green);font-weight:800;}
+  h1 .g{background:linear-gradient(120deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .lead{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:60ch;margin:0 0 26px;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .cta .note{font-size:12.5px;color:var(--muted);}
+  .hero-shot{margin-top:40px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+
+  /* stats strip */
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 6px;}
+  .stat{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow-sm);}
+  .stat .v{font-size:24px;font-weight:800;color:var(--green);letter-spacing:-.02em;}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+  /* sections */
+  section{padding:52px 0;}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  h2{font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em;margin:0 0 12px;color:var(--navy);font-weight:800;}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:34px 0;border-top:1px solid var(--line);}
+  .feat:first-of-type{border-top:0;}
+  .feat.rev .txt{order:2;}
+  .feat h3{font-size:21px;margin:0 0 8px;color:var(--green);font-weight:800;}
+  .feat p{color:var(--muted);margin:0 0 12px;font-size:15px;}
+  .feat .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{font-size:11.5px;font-weight:600;color:var(--navy);background:rgba(20,64,92,.06);border:1px solid var(--line);
+    border-radius:999px;padding:3px 10px;}
+  .badge-ai{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;
+    background:linear-gradient(135deg,#6a3fa0,#8e44ad);border-radius:999px;padding:3px 10px;margin-bottom:8px;text-transform:uppercase;}
+  @media(max-width:760px){.feat{grid-template-columns:1fr;gap:20px;}.feat.rev .txt{order:0;}}
+
+  /* stack band */
+  .band{background:linear-gradient(135deg,var(--green),#0e5140);color:#fff;border-radius:22px;padding:40px 34px;margin:20px 0;}
+  .band h2{color:#fff;}
+  .band p{color:rgba(255,255,255,.82);max-width:62ch;}
+  .stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+  .stack span{font-size:13px;font-weight:600;color:#eafaf3;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 13px;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;background:#fff;}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;}
+  .by{font-weight:700;color:var(--navy);}
+  .by span{color:var(--muted);font-weight:500;}
+  .flinks{display:flex;gap:18px;font-weight:600;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="dot">⛰</span> Ghana Minerals GeoData</div>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#ai">AI briefing</a>
+      <a class="hide-sm" href="#stack">Built with</a>
+      <a class="btn primary" href="https://ghana-mineral-geodata.onrender.com" target="_blank" rel="noopener">See it live →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Satellite · AI · Regulatory enforcement</span>
+    <h1>Catching illegal mining <span class="g">from space.</span></h1>
+    <p class="lead"><b>Ghana Minerals GeoData</b> (ZuriGeo) turns Sentinel-1 radar and Sentinel-2 optical
+      imagery into an accountable enforcement tool — detecting ground disturbance, tying every finding to the
+      mining-licence record, and flagging what falls outside the law. Designed, built, and deployed solo,
+      end-to-end.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://ghana-mineral-geodata.onrender.com" target="_blank" rel="noopener">See it live →</a>
+      <a class="btn ghost" href="https://github.com/ianaaya11" target="_blank" rel="noopener">GitHub</a>
+      <span class="note">Live demo is on free hosting — first load can take ~50s to wake.</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v">1,466</div><div class="l">licences reconciled to 1,175 operators</div></div>
+      <div class="stat"><div class="v">16</div><div class="l">regions swept for new disturbance</div></div>
+      <div class="stat"><div class="v">200+</div><div class="l">automated tests + CI</div></div>
+      <div class="stat"><div class="v">Solo</div><div class="l">backend, ML, frontend &amp; deploy</div></div>
+    </div>
+
+    <div class="hero-shot"><img src="img/map.png" alt="Disturbance map over satellite imagery" loading="eager"></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">What it does</div>
+    <h2>From raw satellite pixels to an enforcement lead.</h2>
+
+    <div class="feat">
+      <div class="txt">
+        <h3>Satellite change detection</h3>
+        <p>Pulls Sentinel-2 optical and Sentinel-1 radar via Google Earth Engine and compares a recent window
+          against the same window a year earlier — surfacing vegetation loss and new mining ponds. Radar is
+          all-weather, so it catches clearing that optical alone would miss under cloud.</p>
+        <div class="tags"><span class="tag">Sentinel-1/2</span><span class="tag">Google Earth Engine</span><span class="tag">change detection</span><span class="tag">SAR + optical</span></div>
+      </div>
+      <div class="shot"><img src="img/map.png" alt="Disturbance map" loading="lazy"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3>Districts ranked by what matters</h3>
+        <p>Every district is ranked by <i>new</i> disturbance since the last sweep, with the legally strongest
+          signals broken out — clearing inside gazetted forest reserves and disturbance outside any valid
+          licence. A change is a lead, not proof, and the tool is careful to say so.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">ML classifier</span><span class="tag">per-district metrics</span></div>
+      </div>
+      <div class="shot"><img src="img/watchlist.png" alt="Ranked district watchlist" loading="lazy"></div>
+    </div>
+
+    <div id="ai" class="feat">
+      <div class="txt">
+        <span class="badge-ai">AI feature</span>
+        <h3>Grounded AI enforcement briefing</h3>
+        <p>One click turns a sweep into a prioritized, plain-language brief. It's engineered to be
+          <b>reliable</b>: the model only ever sees the numbers the system computed (retrieval-grounded, so it
+          can't invent figures), it's <b>guard-railed</b> never to assert illegality, and it's covered by
+          <b>offline eval tests that run in CI</b> without paid calls.</p>
+        <div class="tags"><span class="tag">LLM (Anthropic API)</span><span class="tag">grounding</span><span class="tag">guardrails</span><span class="tag">evals in CI</span></div>
+      </div>
+      <div class="shot"><img src="img/briefing.png" alt="AI enforcement briefing" loading="lazy"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <h3>Trend analytics over time</h3>
+        <p>Click any district to see how its disturbance moves across successive sweeps — total area,
+          vegetation loss, reserve encroachment — so a one-off reading becomes a trajectory that shows whether
+          things are getting worse.</p>
+        <div class="tags"><span class="tag">time series</span><span class="tag">inline-SVG charts</span><span class="tag">interactive</span></div>
+      </div>
+      <div class="shot"><img src="img/trend.png" alt="District trend chart" loading="lazy"></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <h3>Encroachment &amp; licence validity — privacy built in</h3>
+        <p>Every licence is checked for disturbance spilling outside its boundary, and whether the permit is
+          even valid — an expired licence is unlawful regardless of area. Holders resolve to operators so
+          violations aggregate across a portfolio, and names can be <b>blurred with one click</b>, because a
+          lead is not a verdict.</p>
+        <div class="tags"><span class="tag">entity resolution</span><span class="tag">licence validity</span><span class="tag">encroachment km²</span><span class="tag">privacy / name-blurring</span></div>
+      </div>
+      <div class="shot"><img src="img/ownership.png" alt="Encroachment analysis with holder names blurred" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="band">
+      <div class="kicker" style="color:#8fe6c6;">How it's built</div>
+      <h2>One person, end-to-end, in production.</h2>
+      <p>From problem definition to a deployed system with a weekly scheduled worker and point-in-time-recoverable
+        database — backend, data and ML pipeline, geospatial processing, frontend, LLM integration, and an
+        accountable audit trail (note-required resolution, append-only log, hashed evidence, role-based access).
+        Built with a real testing discipline: 200+ unit tests, a Playwright end-to-end suite, and offline
+        model-eval tests that run in CI.</p>
+      <div class="stack">
+        <span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Google Earth Engine</span>
+        <span>Sentinel-1/2</span><span>scikit-learn · XGBoost</span><span>Anthropic LLM API</span>
+        <span>JavaScript</span><span>Leaflet</span><span>Playwright · pytest</span><span>Docker</span><span>CI/CD</span><span>Render</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="by">Designed &amp; built by Isaac M. Anaaya <span>· software engineer</span></div>
+    <div class="flinks">
+      <a href="https://ghana-mineral-geodata.onrender.com" target="_blank" rel="noopener">See it live</a>
+      <a href="https://github.com/ianaaya11" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/mizzina-anaaya" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://mizzina.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
